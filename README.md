@@ -1,59 +1,78 @@
-# CursosReport
+# Reporte de inscripciones
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Aplicación en Angular 22 que consume un endpoint de prueba y muestra los cursos en los que está inscrita una persona, con su sector, avance y fechas.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js `^22.22.0`, `^24.13.1` o `^26.0.0`
+- npm y Git
+- Conexión a internet
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cómo ejecutar
 
 ```bash
-ng generate component component-name
+git clone https://github.com/DanielHernandez-Repos/cursos-report.git
+cd cursos-report
+npm ci        # instala las versiones exactas del proyecto
+npm start     # abre http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Comando | Qué hace |
+|---|---|
+| `npm start` | Servidor de desarrollo, con proxy |
+| `npm test -- --watch=false` | Ejecuta las pruebas una vez |
+| `npm run build` | Genera la versión de producción en `dist/` |
 
-```bash
-ng generate --help
+## Estructura
+
+```
+src/app/
+├── core/        # datos y reglas: modelos, servicio, validación y URL
+├── shared/      # estados reutilizables: carga, error y vacío
+└── features/
+    └── inscriptions/   # página contenedora, tarjeta y encabezado
 ```
 
-## Building
+## Decisiones técnicas
 
-To build the project run:
+- **Componentes standalone:** cada uno declara lo que usa, sin `NgModule`.
+- **Interfaces sin `any`:** el editor y el compilador detectan errores de nombres y tipos. `imageUrl` y `reactionId` son opcionales porque no vienen en todos los registros.
+- **Separación de componentes:** la página pide los datos y decide qué mostrar; los demás componentes solo presentan lo que reciben por `input`.
+- **Estados:** un solo tipo (`loading`, `error`, `success`) impide combinaciones contradictorias. La lista vacía es un caso de `success`.
+- **Flujo de datos:** se usa el pipe `async`, que cancela la suscripción al destruirse el componente. `switchMap` permite reintentar cancelando la petición anterior.
+- **Errores:** el servicio los traduce a mensajes entendibles y la pantalla ofrece reintentar.
+- **Diseño:** CSS propio con Grid y Flexbox, variables para colores, un color de acento y la tipografía del sistema.
 
-```bash
-ng build
-```
+## Reglas de validación
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El documento de la prueba habla de productos, pero el endpoint devuelve cursos. Las reglas se interpretaron así:
 
-## Running unit tests
+| Regla | Aplicación |
+|---|----------------|
+| Nombre obligatorio | `course.name` no puede estar vacío ni tener solo espacios |
+| Precio mayor a 0 | **No aplica:** no existe ningún campo de precio. No se sustituyó por `advance` ni `scoreCourse`, donde 0 es un valor válido |
+| Categoría existente | `course.sector` debe tener `id` y `name`; no hay un catálogo contra el cual comparar |
+| Datos completos | Se exigen `courseId`, `advance` e `inscripcionDate` |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Los registros que no cumplen no se muestran.
 
-```bash
-ng test
-```
+Otras decisiones sobre los datos:
 
-## Running end-to-end tests
+- Si un curso no tiene imagen o esta falla, se muestra un reemplazo.
+- La fecha de certificación solo aparece con 100 % de avance, porque el endpoint la envía incluso en cursos sin avance.
 
-For end-to-end (e2e) testing, run:
+## Endpoint y CORS
 
-```bash
-ng e2e
-```
+Se usa la URL:
+`https://besvc.capacitateparaelempleo.org/old/api/inscriptions/TestReport`
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+El servidor no permite peticiones desde otro origen (CORS), por lo que `proxy.conf.json` las reenvía en desarrollo. **El proxy solo funciona con `npm start`**: para publicar la aplicación, el backend tendría que permitir el origen o habría que configurar un proxy en el servidor web.
 
-## Additional Resources
+## Áreas de mejora
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Búsqueda por nombre y filtros por sector o avance.
+- Paginación o carga progresiva de las tarjetas.
+- Validar la estructura completa de la respuesta en tiempo de ejecución.
+- Revisión de accesibilidad con herramientas y lectores de pantalla.
+- Más pruebas: reglas de validación por separado y pruebas de extremo a extremo.
+- Resolver CORS para producción y configurar la URL por entorno.
