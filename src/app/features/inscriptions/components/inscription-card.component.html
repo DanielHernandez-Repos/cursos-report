@@ -3,8 +3,9 @@
     <!-- @if / @else: muestra la imagen o un recuadro de reemplazo. -->
     @if (imageUrl(); as url) {
     <!-- alt vacío: la imagen es decorativa, el nombre ya aparece abajo.
-         loading="lazy" la descarga solo cuando está por verse. -->
-    <img class="cover" [src]="url" alt="" loading="lazy" (error)="imageFailed.set(true)" />
+         "lazy" la descarga solo cuando está por verse. [loading] va antes
+         que [src] para que el navegador lo sepa antes de pedir la imagen. -->
+    <img class="cover" [loading]="eager() ? 'eager' : 'lazy'" [src]="url" alt="" (error)="imageFailed.set(true)" />
     } @else {
     <div class="cover placeholder">Sin imagen</div>
     }

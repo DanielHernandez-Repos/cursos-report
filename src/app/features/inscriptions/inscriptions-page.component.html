@@ -1,0 +1,30 @@
+<!-- "| async" entrega el último estado y "as state" le pone nombre. -->
+@if (state$ | async; as state) {
+<!-- @switch muestra un solo bloque según el estado. -->
+@switch (state.status) {
+@case ('loading') {
+<app-loading-state />
+}
+@case ('error') {
+<app-error-state [message]="state.message" (retry)="reload()" />
+}
+@case ('success') {
+<!-- La lista "people" podría venir vacía; solo se muestra si hay alguien. -->
+@if (state.data.people[0]; as person) {
+<app-person-header [person]="person" [email]="state.data.email" />
+}
+
+@if (state.data.inscriptions.length > 0) {
+<div class="grid">
+    <!-- "track" permite a Angular reconocer cada tarjeta por su curso.
+               Las primeras 4 cargan su imagen de inmediato; el resto, después. -->
+    @for (inscription of state.data.inscriptions; track inscription.courseId) {
+    <app-inscription-card [inscription]="inscription" [eager]="$index < 4" />
+    }
+</div>
+} @else {
+<app-empty-state />
+}
+}
+}
+}

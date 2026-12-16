@@ -5,13 +5,16 @@ import { Inscription } from '../../../core/models/inscriptions.models';
 //Tarjeta de un curso: solo muestra lo que recibe, no pide datos.
 @Component({
     selector: 'app-inscription-card',
-    imports: [DatePipe], // necesario para usar "date" en el HTML
+    imports: [DatePipe], // necesario para usar "| date" en el HTML
     templateUrl: './inscription-card.component.html',
     styleUrl: './inscription-card.component.scss',
 })
 export class InscriptionCardComponent {
     //La inscripción a mostrar; la entrega el componente padre.
     readonly inscription = input.required<Inscription>();
+
+    //true en las primeras tarjetas, visibles al abrir la página.
+    readonly eager = input(false); // si el padre no lo envía, vale false
 
     //Se activa si la imagen existe pero no logra descargarse.
     protected readonly imageFailed = signal(false);
@@ -29,7 +32,7 @@ export class InscriptionCardComponent {
     /*
       El endpoint envía certificationDate incluso con 0 % de avance. Para no
       sugerir que el curso está certificado, solo se muestra al completarlo.
-     */
+    */
     protected readonly certificationDate = computed(() =>
         this.advance() === 100 ? this.inscription().certificationDate : null,
     );
