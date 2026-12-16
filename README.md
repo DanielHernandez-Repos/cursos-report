@@ -30,7 +30,7 @@ src/app/
 ├── core/        # datos y reglas: modelos, servicio, validación y URL
 ├── shared/      # estados reutilizables: carga, error y vacío
 └── features/
-    └── inscriptions/   # página contenedora, tarjeta y encabezado
+    └── inscriptions/   # página, catálogo, tarjeta, encabezado y filtros
 ```
 
 ## Decisiones técnicas
