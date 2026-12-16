@@ -1,16 +1,22 @@
+import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import localeEsMx from '@angular/common/locales/es-MX';
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 
+// Carga los nombres de meses y formatos de México.
+registerLocaleData(localeEsMx);
 
-
+/*
+ Configuración que se aplica a toda la aplicación.
+ "providers" es la lista de servicios que cualquier parte de la app puede pedir.
+*/
 export const appConfig: ApplicationConfig = {
-  // Providers: es la lista de servicios que cualquier parte de la app puede pedir
   providers: [
-    // Este servicio envia a Angular los errores no capturados del navegador, para que no ser pierdan
+    // Envía a Angular los errores no capturados del navegador.
     provideBrowserGlobalErrorListeners(),
-
-    // Ester servicio nos ayuda a consumir datos de una API
-    provideHttpClient()
-    
-  ]
+    // Habilita HttpClient, la herramienta para pedir datos a una API.
+    provideHttpClient(),
+    // Hace que fechas y números se muestren en español de México.
+    { provide: LOCALE_ID, useValue: 'es-MX' },
+  ],
 };

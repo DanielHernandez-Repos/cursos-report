@@ -1,0 +1,73 @@
+//:host es la etiqueta <app-inscription-card> misma.
+:host {
+    display: block;
+}
+
+article {
+    height: 100%; //iguala la altura de las tarjetas de una fila
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    //reserva el espacio y evita saltos al cargar
+    object-fit: contain;
+    // muestra la imagen completa: hay íconos cuadrados
+    background: #e5e5e5;
+    // mismo gris del ícono, para que no se noten franjas
+}
+
+.placeholder {
+    display: grid;
+    place-items: center;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.body {
+    padding: 1rem;
+}
+
+.sector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.dot {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+}
+
+h3 {
+    margin: 0.5rem 0 1rem;
+    font-size: 1.125rem;
+}
+
+progress {
+    display: block;
+    width: 100%;
+}
+
+dl {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+}
+
+dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+dd {
+    margin: 0;
+}
