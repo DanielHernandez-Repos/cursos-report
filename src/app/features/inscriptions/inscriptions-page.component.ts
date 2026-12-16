@@ -6,7 +6,6 @@ import { InscriptionsService } from '../../core/services/inscriptions.service';
 import { EmptyStateComponent } from '../../shared/components/empty-state.component';
 import { ErrorStateComponent } from '../../shared/components/error-state.component';
 import { LoadingStateComponent } from '../../shared/components/loading-state.component';
-// import { InscriptionCardComponent } from './components/inscription-card.component';
 import { InscriptionCatalogComponent } from './components/inscription-catalog.component';
 import { PersonHeaderComponent } from './components/person-header.component';
 

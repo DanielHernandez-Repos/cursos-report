@@ -42,6 +42,8 @@ src/app/
 - **Flujo de datos:** se usa el pipe `async`, que cancela la suscripción al destruirse el componente. `switchMap` permite reintentar cancelando la petición anterior.
 - **Errores:** el servicio los traduce a mensajes entendibles y la pantalla ofrece reintentar.
 - **Diseño:** CSS propio con Grid y Flexbox, variables para colores, un color de acento y la tipografía del sistema.
+- **Búsqueda y filtros:** la lógica está en una función separada de la pantalla (`inscription-filters.ts`), así se prueba sola. El catálogo guarda el texto y el filtro en `signals` y calcula la lista visible con `computed`. La búsqueda ignora acentos y mayúsculas.
+- **Pruebas:** cubren las reglas de validación, el servicio, los filtros, los componentes y los estados de la página.
 
 ## Reglas de validación
 
@@ -70,9 +72,9 @@ El servidor no permite peticiones desde otro origen (CORS), por lo que `proxy.co
 
 ## Áreas de mejora
 
-- Búsqueda por nombre y filtros por sector o avance.
 - Paginación o carga progresiva de las tarjetas.
+- Filtro por sector.
 - Validar la estructura completa de la respuesta en tiempo de ejecución.
 - Revisión de accesibilidad con herramientas y lectores de pantalla.
-- Más pruebas: reglas de validación por separado y pruebas de extremo a extremo.
+- Pruebas de extremo a extremo.
 - Resolver CORS para producción y configurar la URL por entorno.
