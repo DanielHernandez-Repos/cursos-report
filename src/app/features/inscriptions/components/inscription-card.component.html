@@ -1,45 +1,54 @@
 <!-- <article> representa un contenido independiente. -->
 <article>
-    <!-- @if / @else: muestra la imagen o un recuadro de reemplazo. -->
-    @if (imageUrl(); as url) {
+  <!-- @if / @else: muestra la imagen o un recuadro de reemplazo. -->
+  @if (imageUrl(); as url) {
     <!-- alt vacío: la imagen es decorativa, el nombre ya aparece abajo.
          "lazy" la descarga solo cuando está por verse. [loading] va antes
          que [src] para que el navegador lo sepa antes de pedir la imagen. -->
-    <img class="cover" [loading]="eager() ? 'eager' : 'lazy'" [src]="url" alt="" (error)="imageFailed.set(true)" />
-    } @else {
+    <img
+      class="cover"
+      [loading]="eager() ? 'eager' : 'lazy'"
+      [src]="url"
+      alt=""
+      (error)="imageFailed.set(true)"
+    />
+  } @else {
     <div class="cover placeholder">Sin imagen</div>
-    }
+  }
 
-    <div class="body">
-        <p class="sector">
-            <!-- El color del sector llega del endpoint. Se usa en un punto y no en el
+  <div class="body">
+    <p class="sector">
+      <!-- El color del sector llega del endpoint. Se usa en un punto y no en el
            texto porque algunos tonos claros no se leerían sobre blanco. -->
-            <span class="dot" aria-hidden="true"
-                [style.background-color]="inscription().course.sector.colorTheme"></span>
-            {{ inscription().course.sector.name }}
-        </p>
+      <span
+        class="dot"
+        aria-hidden="true"
+        [style.background-color]="inscription().course.sector.colorTheme"
+      ></span>
+      {{ inscription().course.sector.name }}
+    </p>
 
-        <h3>{{ inscription().course.name }}</h3>
+    <h3>{{ inscription().course.name }}</h3>
 
-        <label>
-            Avance: {{ advance() }}%
-            <!-- <progress> es la barra nativa; los lectores de pantalla la entienden. -->
-            <progress max="100" [value]="advance()"></progress>
-        </label>
+    <label>
+      Avance: {{ advance() }}%
+      <!-- <progress> es la barra nativa; los lectores de pantalla la entienden. -->
+      <progress max="100" [value]="advance()"></progress>
+    </label>
 
-        <!-- <dl> es una lista de pares "término: valor". -->
-        <dl>
-            <div>
-                <dt>Inscripción</dt>
-                <!-- "| date" convierte el texto ISO en una fecha legible. -->
-                <dd>{{ inscription().inscripcionDate | date: 'd MMM y' }}</dd>
-            </div>
-            @if (certificationDate(); as date) {
-            <div>
-                <dt>Certificación</dt>
-                <dd>{{ date | date: 'd MMM y' }}</dd>
-            </div>
-            }
-        </dl>
-    </div>
+    <!-- <dl> es una lista de pares "término: valor". -->
+    <dl>
+      <div>
+        <dt>Inscripción</dt>
+        <!-- "| date" convierte el texto ISO en una fecha legible. -->
+        <dd>{{ inscription().inscripcionDate | date: 'd MMM y' }}</dd>
+      </div>
+      @if (certificationDate(); as date) {
+        <div>
+          <dt>Certificación</dt>
+          <dd>{{ date | date: 'd MMM y' }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
 </article>

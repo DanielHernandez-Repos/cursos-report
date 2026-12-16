@@ -16,7 +16,10 @@ import { Component, input, output } from '@angular/core';
     </div>
   `,
   styles: `
-    .box { text-align: center; padding: 3rem 1rem; }
+    .box {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
     button {
       padding: 0.625rem 1.5rem;
       border: 0;

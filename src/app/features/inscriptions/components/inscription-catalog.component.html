@@ -1,31 +1,40 @@
 <div class="toolbar">
-    <!-- #search da acceso al campo; en cada tecla se guarda su valor. -->
-    <input #search type="search" placeholder="Buscar curso o sector" aria-label="Buscar curso o sector"
-        (input)="query.set(search.value)" />
+  <!-- #search da acceso al campo; en cada tecla se guarda su valor. -->
+  <input
+    #search
+    type="search"
+    placeholder="Buscar curso o sector"
+    aria-label="Buscar curso o sector"
+    (input)="query.set(search.value)"
+  />
 
-    <div class="filters" role="group" aria-label="Filtrar por avance">
-        <!-- @for crea un botón por cada filtro de la lista. -->
-        @for (filter of filters; track filter.value) {
-        <!-- aria-pressed indica cuál está activo, y el CSS lo usa para pintarlo. -->
-        <button type="button" [attr.aria-pressed]="status() === filter.value" (click)="status.set(filter.value)">
-            {{ filter.label }}
-        </button>
-        }
-    </div>
+  <div class="filters" role="group" aria-label="Filtrar por avance">
+    <!-- @for crea un botón por cada filtro de la lista. -->
+    @for (filter of filters; track filter.value) {
+      <!-- aria-pressed indica cuál está activo, y el CSS lo usa para pintarlo. -->
+      <button
+        type="button"
+        [attr.aria-pressed]="status() === filter.value"
+        (click)="status.set(filter.value)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
 </div>
 
 <!-- aria-live anuncia el nuevo total a los lectores de pantalla. -->
 <p class="count" aria-live="polite">
-    Mostrando {{ visible().length }} de {{ inscriptions().length }} cursos
+  Mostrando {{ visible().length }} de {{ inscriptions().length }} cursos
 </p>
 
 @if (visible().length > 0) {
-<div class="grid">
+  <div class="grid">
     <!-- "track" identifica cada tarjeta. Las 4 primeras cargan su imagen ya. -->
     @for (inscription of visible(); track inscription.courseId) {
-    <app-inscription-card [inscription]="inscription" [eager]="$index < 4" />
+      <app-inscription-card [inscription]="inscription" [eager]="$index < 4" />
     }
-</div>
+  </div>
 } @else {
-<app-empty-state message="Ningún curso coincide con tu búsqueda." />
+  <app-empty-state message="Ningún curso coincide con tu búsqueda." />
 }

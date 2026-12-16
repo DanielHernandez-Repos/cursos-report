@@ -29,11 +29,15 @@ import { Component } from '@angular/core';
       animation: pulse 1.2s ease-in-out infinite alternate; //parpadeo suave
     }
     @keyframes pulse {
-      to { opacity: 0.4; }
+      to {
+        opacity: 0.4;
+      }
     }
     //Respeta a quien pide menos animaciones en su sistema.
     @media (prefers-reduced-motion: reduce) {
-      .card { animation: none; }
+      .card {
+        animation: none;
+      }
     }
   `,
 })

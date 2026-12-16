@@ -26,7 +26,12 @@ body {
   background: var(--color-background); /* var() usa una variable */
   color: var(--color-text);
   /* Fuente del sistema: se usa la primera que exista en el equipo. */
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   line-height: 1.5; /* espacio entre renglones */
 }
 

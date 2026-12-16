@@ -16,9 +16,9 @@ export class InscriptionsService {
     private readonly http = inject(HttpClient);
 
     /**
-      Devuelve un Observable: datos que llegarán después. 
-      La petición no se hace hasta que alguien se suscribe.
-    */
+        Devuelve un Observable: datos que llegarán después. 
+        La petición no se hace hasta que alguien se suscribe.
+      */
     getInscriptions(): Observable<InscriptionsResponse> {
         return this.http.get<InscriptionsResponse>(INSCRIPTIONS_URL).pipe(
             // map transforma la respuesta antes de entregarla.
@@ -27,9 +27,7 @@ export class InscriptionsService {
                 inscriptions: response.inscriptions.filter(isValidInscription),
             })),
             // Va al final para atrapar fallos de la petición y también del map.
-            catchError((error: unknown) =>
-                throwError(() => new Error(this.getErrorMessage(error))),
-            ),
+            catchError((error: unknown) => throwError(() => new Error(this.getErrorMessage(error)))),
         );
     }
 

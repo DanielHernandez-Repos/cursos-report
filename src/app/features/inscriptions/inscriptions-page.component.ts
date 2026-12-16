@@ -29,7 +29,7 @@ type PageState =
         PersonHeaderComponent,
         InscriptionCatalogComponent,
     ],
-    templateUrl: './inscriptions-page.component.html'
+    templateUrl: './inscriptions-page.component.html',
 })
 export class InscriptionsPageComponent {
     private readonly inscriptionsService = inject(InscriptionsService);
@@ -38,9 +38,9 @@ export class InscriptionsPageComponent {
     private readonly reload$ = new Subject<void>();
 
     /*
-      Flujo de estados que consume el HTML. El pipe "async" se suscribe y
-      cancela la suscripción al destruirse el componente: no hay fugas.
-    */
+        Flujo de estados que consume el HTML. El pipe "async" se suscribe y
+        cancela la suscripción al destruirse el componente: no hay fugas.
+      */
     protected readonly state$: Observable<PageState> = this.reload$.pipe(
         // Provoca la primera carga sin esperar a que alguien pulse un botón.
         startWith(undefined),
@@ -50,9 +50,7 @@ export class InscriptionsPageComponent {
                 map((data): PageState => ({ status: 'success', data })),
                 // Dentro del switchMap: así un error no termina el flujo principal
                 // y el botón "Reintentar" sigue funcionando.
-                catchError((error: Error) =>
-                    of<PageState>({ status: 'error', message: error.message }),
-                ),
+                catchError((error: Error) => of<PageState>({ status: 'error', message: error.message })),
                 // Lo primero que se emite en cada intento, antes de la respuesta.
                 startWith<PageState>({ status: 'loading' }),
             ),

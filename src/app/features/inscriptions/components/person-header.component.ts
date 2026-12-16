@@ -18,9 +18,17 @@ import { Person } from '../../../core/models/inscriptions.models';
       padding-left: 1rem;
       border-left: 4px solid var(--color-accent);
     }
-    h2, p { margin: 0; }
-    h2 { font-size: 1.25rem; } //menor que el h1: jerarquía
-    p { color: var(--color-muted); overflow-wrap: anywhere; }
+    h2,
+    p {
+      margin: 0;
+    }
+    h2 {
+      font-size: 1.25rem;
+    } //menor que el h1: jerarquía
+    p {
+      color: var(--color-muted);
+      overflow-wrap: anywhere;
+    }
   `,
 })
 export class PersonHeaderComponent {

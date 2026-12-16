@@ -21,7 +21,11 @@ function matchesStatus(advance: number, status: StatusFilter): boolean {
 //Quita mayúsculas y acentos para que "tecnologia" encuentre "Tecnología".
 function normalize(text: string): string {
   // NFD separa la letra de su acento y la expresión elimina el acento.
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+  return text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
 }
 
 //Devuelve los cursos que cumplen la búsqueda y el filtro a la vez.

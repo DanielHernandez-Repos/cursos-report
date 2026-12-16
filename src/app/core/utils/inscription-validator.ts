@@ -6,8 +6,8 @@ import { Inscription } from '../models/inscriptions.models';
 */
 
 function hasText(value: unknown): boolean {
-    // trim() quita espacios, así "   " cuenta como vacío.
-    return typeof value === 'string' && value.trim().length > 0;
+  // trim() quita espacios, así "   " cuenta como vacío.
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 /*
@@ -17,23 +17,23 @@ function hasText(value: unknown): boolean {
 */
 
 export function isValidInscription(inscription: Inscription): boolean {
-    // "?." evita que la app falle si el objeto anterior no existe.
-    const course = inscription?.course;
-    const sector = course?.sector;
+  // "?." evita que la app falle si el objeto anterior no existe.
+  const course = inscription?.course;
+  const sector = course?.sector;
 
-    // Regla: nombre obligatorio.
-    const hasName = hasText(course?.name);
+  // Regla: nombre obligatorio.
+  const hasName = hasText(course?.name);
 
-    // Regla: categoría existente. No hay catálogo de sectores, así que
-    // "existente" significa que el sector viene con identificador y nombre.
-    const hasSector = Number.isFinite(sector?.id) && hasText(sector?.name);
+  // Regla: categoría existente. No hay catálogo de sectores, así que
+  // "existente" significa que el sector viene con identificador y nombre.
+  const hasSector = Number.isFinite(sector?.id) && hasText(sector?.name);
 
-    // Regla: datos completos. Solo se exige lo indispensable para la tarjeta.
-    // Un avance de 0 es válido; la imagen es opcional.
-    const hasRequiredData =
-        Number.isFinite(inscription?.courseId) &&
-        Number.isFinite(inscription?.advance) &&
-        hasText(inscription?.inscripcionDate);
+  // Regla: datos completos. Solo se exige lo indispensable para la tarjeta.
+  // Un avance de 0 es válido; la imagen es opcional.
+  const hasRequiredData =
+    Number.isFinite(inscription?.courseId) &&
+    Number.isFinite(inscription?.advance) &&
+    hasText(inscription?.inscripcionDate);
 
-    return hasName && hasSector && hasRequiredData;
+  return hasName && hasSector && hasRequiredData;
 }
