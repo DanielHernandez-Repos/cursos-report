@@ -1,6 +1,6 @@
-/* Tantas columnas como quepan, de al menos 16rem; se adapta al ancho. */
+//Cuadrícula de tarjetas; el número de columnas depende del ancho.
 .grid {
-    display: grid; //organiza en cuadrícula
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: 1rem; // separación entre tarjetas
+    display: grid;
+    grid-template-columns: var(--grid-columns);
+    gap: 1.5rem; //espacio entre tarjetas 
 }

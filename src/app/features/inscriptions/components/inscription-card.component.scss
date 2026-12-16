@@ -1,73 +1,102 @@
-//:host es la etiqueta <app-inscription-card> misma.
+// :host es la etiqueta <app-inscription-card> misma.  
 :host {
     display: block;
 }
 
 article {
-    height: 100%; //iguala la altura de las tarjetas de una fila
+    display: flex;
+    flex-direction: column;
+    // imagen arriba y contenido abajo  
+    height: 100%;
+    // iguala la altura de las tarjetas de una fila  
     overflow: hidden;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.5rem;
+    // recorta la imagen en las esquinas redondeadas  
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
 }
 
 .cover {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    //reserva el espacio y evita saltos al cargar
+    // reserva el espacio y evita saltos al cargar  
     object-fit: contain;
-    // muestra la imagen completa: hay íconos cuadrados
-    background: #e5e5e5;
-    // mismo gris del ícono, para que no se noten franjas
+    // muestra la imagen completa: hay íconos cuadrados  
+    background: var(--color-placeholder);
 }
 
 .placeholder {
     display: grid;
     place-items: center;
-    background: #f3f4f6;
-    color: #4b5563;
+    // centra el texto en ambos ejes  
+    color: var(--color-muted);
 }
 
 .body {
-    padding: 1rem;
+    display: flex;
+    flex: 1;
+    // ocupa la altura restante de la tarjeta  
+    flex-direction: column;
+    padding: 1.25rem;
+    // espacio interior  
 }
 
 .sector {
     display: flex;
     align-items: center;
+    // alinea el punto con el texto  
     gap: 0.5rem;
     margin: 0;
+    color: var(--color-muted);
     font-size: 0.875rem;
 }
 
 .dot {
     flex-shrink: 0;
+    // no se deforma con nombres de sector largos  
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
+    // lo vuelve un círculo  
 }
 
 h3 {
     margin: 0.5rem 0 1rem;
     font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+// margin-top: auto empuja avance y fechas al fondo: quedan alineados.  
+label {
+    margin-top: auto;
+    font-size: 0.875rem;
 }
 
 progress {
     display: block;
     width: 100%;
+    accent-color: var(--color-accent);
+    // color de la barra  
 }
 
 dl {
-    margin: 1rem 0 0;
+    min-height: 2.75rem;
+    // espacio para dos fechas, haya una o dos  
+    margin: 0.75rem 0 0;
+    color: var(--color-muted);
     font-size: 0.875rem;
 }
 
 dl div {
     display: flex;
     justify-content: space-between;
+    // término a la izquierda, fecha a la derecha  
     gap: 1rem;
 }
 
 dd {
     margin: 0;
 }
+
+// quita la sangría del navegador  

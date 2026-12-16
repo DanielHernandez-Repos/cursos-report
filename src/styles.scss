@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales: se aplican a toda la aplicación. */
+
+/* Variables de diseño: cambiar un valor aquí lo cambia en toda la app. */
+:root {
+  --color-accent: #0b6e75; /* único color de acento */
+  --color-text: #1f2933; /* texto principal */
+  --color-muted: #52606d; /* texto secundario, legible sobre blanco */
+  --color-background: #f7f8f9; /* fondo de la página */
+  --color-surface: #ffffff; /* fondo de las tarjetas */
+  --color-border: #e4e7eb; /* líneas de separación */
+  --color-placeholder: #e5e5e5; /* mismo gris de las imágenes del endpoint */
+  --radius: 0.75rem; /* redondeo de esquinas */
+  /* Columnas de al menos 16rem; min() evita desbordes en pantallas angostas. */
+  --grid-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+}
+
+/* El ancho declarado incluye relleno y borde. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* quita el margen que pone el navegador */
+  background: var(--color-background); /* var() usa una variable */
+  color: var(--color-text);
+  /* Fuente del sistema: se usa la primera que exista en el equipo. */
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5; /* espacio entre renglones */
+}
+
+/* Contorno visible al navegar con el teclado. */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

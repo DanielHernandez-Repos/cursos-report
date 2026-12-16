@@ -1,0 +1,15 @@
+//Centra el contenido y limita su ancho en pantallas grandes.
+main {
+    max-width: 80rem;
+    margin: 0 auto; //"auto" a los lados = centrado 
+    //clamp(mínimo, preferido, máximo): el margen crece con la pantalla.
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+// Título principal: el elemento de mayor jerarquía.
+h1 {
+    margin: 0 0 1.5rem; // separación solo abajo
+    color: var(--color-accent);
+    font-size: clamp(1.5rem, 4vw, 2.25rem); // 4vw = 4 % del ancho visible
+    line-height: 1.2;
+}
