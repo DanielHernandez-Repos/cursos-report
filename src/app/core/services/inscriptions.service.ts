@@ -35,7 +35,8 @@ export class InscriptionsService {
 
     //Traduce el error técnico a un mensaje que entienda la persona usuaria.
     private getErrorMessage(error: unknown): string {
-        if (!(error instanceof HttpErrorResponse)) {
+        //si los datos llegaron pero no tiene formato json marca error
+        if (!(error instanceof HttpErrorResponse) || error.status === 200) {
             return 'La información recibida no tiene el formato esperado.';
         }
         // status 0: no hubo respuesta (sin internet o bloqueo CORS).
