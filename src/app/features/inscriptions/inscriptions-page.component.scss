@@ -1,6 +1,0 @@
-//Cuadrícula de tarjetas; el número de columnas depende del ancho.
-.grid {
-    display: grid;
-    grid-template-columns: var(--grid-columns);
-    gap: 1.5rem; //espacio entre tarjetas 
-}

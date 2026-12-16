@@ -6,7 +6,8 @@ import { InscriptionsService } from '../../core/services/inscriptions.service';
 import { EmptyStateComponent } from '../../shared/components/empty-state.component';
 import { ErrorStateComponent } from '../../shared/components/error-state.component';
 import { LoadingStateComponent } from '../../shared/components/loading-state.component';
-import { InscriptionCardComponent } from './components/inscription-card.component';
+// import { InscriptionCardComponent } from './components/inscription-card.component';
+import { InscriptionCatalogComponent } from './components/inscription-catalog.component';
 import { PersonHeaderComponent } from './components/person-header.component';
 
 /*
@@ -27,10 +28,9 @@ type PageState =
         ErrorStateComponent,
         EmptyStateComponent,
         PersonHeaderComponent,
-        InscriptionCardComponent,
+        InscriptionCatalogComponent,
     ],
-    templateUrl: './inscriptions-page.component.html',
-    styleUrl: './inscriptions-page.component.scss',
+    templateUrl: './inscriptions-page.component.html'
 })
 export class InscriptionsPageComponent {
     private readonly inscriptionsService = inject(InscriptionsService);

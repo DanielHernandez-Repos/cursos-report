@@ -1,0 +1,51 @@
+// Buscador a la izquierda y filtros a la derecha; si no caben, se apilan.
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+input,
+button {
+    padding: 0.6rem 1.25rem; // espacio interior
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit; // los campos y botones no heredan la fuente
+}
+
+input {
+    flex: 1 1 16rem; // crece si hay espacio
+    max-width: 24rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap; // los botones bajan de línea en celular
+    gap: 0.5rem;
+}
+
+button {
+    cursor: pointer; // muestra la mano al pasar el mouse
+}
+
+// Filtro activo: usa el color de acento.
+button[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.count {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+// Cuadrícula de tarjetas; las columnas dependen del ancho disponible.
+.grid {
+    display: grid;
+    grid-template-columns: var(--grid-columns);
+    gap: 1.5rem;
+}

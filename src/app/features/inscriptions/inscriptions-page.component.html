@@ -15,13 +15,7 @@
 }
 
 @if (state.data.inscriptions.length > 0) {
-<div class="grid">
-    <!-- "track" permite a Angular reconocer cada tarjeta por su curso.
-               Las primeras 4 cargan su imagen de inmediato; el resto, después. -->
-    @for (inscription of state.data.inscriptions; track inscription.courseId) {
-    <app-inscription-card [inscription]="inscription" [eager]="$index < 4" />
-    }
-</div>
+<app-inscription-catalog [inscriptions]="state.data.inscriptions" />
 } @else {
 <app-empty-state />
 }
