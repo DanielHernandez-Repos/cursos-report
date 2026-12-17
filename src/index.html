@@ -1,20 +1,26 @@
+<!--
+  Archivo: index.html
+  Qué hace: es la única página HTML; dentro de ella Angular dibuja la aplicación.
+  Lo usa: angular.json lo toma como base al compilar.
+  Buena práctica: declara el idioma, la codificación y el ajuste para celular.
+-->
 <!doctype html>
 <!-- lang="es" indica el idioma a lectores de pantalla y al navegador. -->
 <html lang="es">
   <head>
+    <!-- Permite mostrar bien los acentos y la ñ. -->
     <meta charset="utf-8" />
-    <!-- permite acentos y ñ -->
-    <title>Reporte de inscripciones</title>
     <!-- texto de la pestaña -->
-    <base href="/" />
+    <title>Reporte de inscripciones</title>
     <!-- raíz para las rutas relativas -->
+    <base href="/" />
     <!-- En celular, usa el ancho real de la pantalla. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <!-- ícono de pestaña -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
   </head>
   <body>
-    <app-root></app-root>
     <!-- aquí Angular dibuja la aplicación -->
+    <app-root></app-root>
   </body>
 </html>

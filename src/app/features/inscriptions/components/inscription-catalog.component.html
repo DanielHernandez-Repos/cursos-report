@@ -1,5 +1,16 @@
+<!--
+  Archivo: inscription-catalog.component.html
+  Qué hace: dibuja el buscador, los filtros, el contador y las tarjetas.
+  Lo usa: inscription-catalog.component.ts, que le entrega "filters", "status",
+  "query" y "visible".
+  Buena práctica: accesibilidad, con etiquetas para lectores de pantalla y
+  botones reales que funcionan con el teclado.
+-->
 <div class="toolbar">
-  <!-- #search da acceso al campo; en cada tecla se guarda su valor. -->
+  <!-- 
+  #search da acceso al campo; en cada tecla se guarda su valor. 
+  aria-label nombra el campo, porque no tiene una etiqueta visible.
+  -->
   <input
     #search
     type="search"
@@ -28,6 +39,7 @@
   Mostrando {{ visible().length }} de {{ inscriptions().length }} cursos
 </p>
 
+<!-- Si hay coincidencias se muestran las tarjetas; si no, un aviso. -->
 @if (visible().length > 0) {
   <div class="grid">
     <!-- "track" identifica cada tarjeta. Las 4 primeras cargan su imagen ya. -->

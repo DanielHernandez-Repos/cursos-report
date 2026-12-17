@@ -1,3 +1,11 @@
+/**
+  Archivo: loading-state.component.ts
+  Qué hace: muestra un "esqueleto" de tarjetas mientras llegan los datos.
+  Lo usa: inscriptions-page.component.html
+  Buena práctica: avisa que la app está trabajando y respeta la preferencia
+  de reducir animaciones.
+*/
+
 import { Component } from '@angular/core';
 
 //Muestra un "esqueleto" de tarjetas mientras llegan los datos.

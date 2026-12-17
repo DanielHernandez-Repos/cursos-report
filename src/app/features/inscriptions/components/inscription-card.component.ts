@@ -1,3 +1,11 @@
+/*
+  Archivo: inscription-card.component.ts
+  Qué hace: prepara los datos que muestra la tarjeta de un curso.
+  Lo usa: inscription-catalog.component.html, una tarjeta por cada curso.
+  Buena práctica: componente de presentación reutilizable: recibe datos por
+  "input" y no pide nada a la API.
+*/
+
 import { DatePipe } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { Inscription } from '../../../core/models/inscriptions.models';
@@ -19,7 +27,7 @@ export class InscriptionCardComponent {
   //Se activa si la imagen existe pero no logra descargarse.
   protected readonly imageFailed = signal(false);
 
-  // computed: valor derivado que se recalcula solo cuando cambia su origen.
+  // Sin URL (o si falló), el HTML muestra el reemplazo.
   protected readonly imageUrl = computed(() =>
     this.imageFailed() ? undefined : this.inscription().course.imageUrl,
   );
@@ -30,9 +38,9 @@ export class InscriptionCardComponent {
   );
 
   /*
-      El endpoint envía certificationDate incluso con 0 % de avance. Para no
-      sugerir que el curso está certificado, solo se muestra al completarlo.
-    */
+  El endpoint envía certificationDate incluso con 0 % de avance. Para no
+  sugerir que el curso está certificado, solo se muestra al completarlo.
+  */
   protected readonly certificationDate = computed(() =>
     this.advance() === 100 ? this.inscription().certificationDate : null,
   );

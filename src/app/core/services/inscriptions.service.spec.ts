@@ -1,3 +1,11 @@
+/*
+  Archivo: inscriptions.service.spec.ts
+  Qué hace: comprueba que el servicio descarte cursos inválidos y entregue un
+  mensaje claro cuando el servidor falla.
+  Lo usa: el comando "npm test".
+  Buena práctica: prueba el servicio por separado, sin componentes y con una red simulada.
+*/
+
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -25,7 +33,7 @@ describe('InscriptionsService', () => {
   let service: InscriptionsService;
   let http: HttpTestingController;
 
-  // Se ejecuta antes de cada caso.
+  // Se ejecuta antes de cada caso, para empezar siempre desde cero.
   beforeEach(() => {
     TestBed.configureTestingModule({
       // El segundo provider sustituye la red real por una simulada.
@@ -44,7 +52,9 @@ describe('InscriptionsService', () => {
       people: [],
       inscriptions: [
         validInscription,
+        // "..." copia el objeto y después se cambia solo un dato: nombre vacío.
         { ...validInscription, course: { ...validInscription.course, name: '   ' } },
+        // Sector sin nombre.
         {
           ...validInscription,
           course: { ...validInscription.course, sector: { id: 1, name: '', colorTheme: '' } },
@@ -52,9 +62,11 @@ describe('InscriptionsService', () => {
       ],
     };
 
+    // firstValueFrom convierte el Observable en promesa y hace la petición.
     const result = firstValueFrom(service.getInscriptions());
     http.expectOne(INSCRIPTIONS_URL).flush(response); // flush = respuesta simulada
 
+    // De los tres cursos solo debe quedar el válido.
     expect((await result).inscriptions).toEqual([validInscription]);
   });
 
@@ -62,6 +74,7 @@ describe('InscriptionsService', () => {
     const result = firstValueFrom(service.getInscriptions());
     http.expectOne(INSCRIPTIONS_URL).flush(null, { status: 500, statusText: 'Error' });
 
+    // "rejects" espera que la promesa termine en error.
     await expect(result).rejects.toThrow('error (500)');
   });
 });

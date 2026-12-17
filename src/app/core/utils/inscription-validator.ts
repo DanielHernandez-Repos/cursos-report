@@ -1,8 +1,18 @@
+/**
+  Archivo: inscription-validator.ts
+  Qué hace: aplica las reglas de la prueba para decidir si un curso se muestra.
+  Lo usan: inscriptions.service.ts y su prueba.
+  Buena práctica: funciones puras (no modifican nada y, con la misma entrada,
+  dan el mismo resultado), por eso son fáciles de probar.
+ 
+  La regla "precio mayor a 0" no aplica: el endpoint no tiene ese campo.
+*/
+
 import { Inscription } from '../models/inscriptions.models';
 
 /*
-    Indica si un valor es un texto con contenido.
-    Recibe "unknown" porque los datos de internet pueden no respetar la interfaz.
+  Indica si un valor es un texto con contenido.
+  Recibe "unknown" porque los datos de internet pueden no respetar la interfaz.
 */
 
 function hasText(value: unknown): boolean {
@@ -10,12 +20,7 @@ function hasText(value: unknown): boolean {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-/*
-    Aplica las reglas de la prueba a una inscripción.
-    Devuelve true solo si se puede mostrar. 
-    La regla de precio no aplica: el endpoint no tiene ese campo.
-*/
-
+//Devuelve true solo si la inscripcion cumple con todas las reglas
 export function isValidInscription(inscription: Inscription): boolean {
   // "?." evita que la app falle si el objeto anterior no existe.
   const course = inscription?.course;

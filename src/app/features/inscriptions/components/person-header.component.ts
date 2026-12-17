@@ -1,3 +1,11 @@
+/*
+  Archivo: person-header.component.ts
+  Qué hace: muestra el nombre y el correo de la persona.
+  Lo usa: inscriptions-page.component.html
+  Buena práctica: componente pequeño de presentación, que recibe todo por
+  "input". Su HTML y estilos van en el mismo archivo por ser cortos.
+*/
+
 import { Component, input } from '@angular/core';
 import { Person } from '../../../core/models/inscriptions.models';
 
@@ -23,15 +31,16 @@ import { Person } from '../../../core/models/inscriptions.models';
       margin: 0;
     }
     h2 {
-      font-size: 1.25rem;
-    } //menor que el h1: jerarquía
+      font-size: 1.25rem; //menor que el h1: jerarquía
+    }
     p {
       color: var(--color-muted);
-      overflow-wrap: anywhere;
+      overflow-wrap: anywhere; //un correo largo no sale del celular
     }
   `,
 })
 export class PersonHeaderComponent {
+  //persona dueña de las inscripciones
   readonly person = input.required<Person>();
   //El correo llega aparte porque en el JSON no está dentro de la persona.
   readonly email = input.required<string>();

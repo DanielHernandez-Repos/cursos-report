@@ -1,3 +1,13 @@
+/*
+  Archivo: inscription-catalog.component.scss
+  Qué hace: da estilo al buscador, los filtros, el contador y la cuadrícula.
+  Lo usa: inscription-catalog.component.ts (estos estilos solo afectan a ese
+  componente).
+  Usa: las variables de color y columnas definidas en src/styles.scss.
+  Buena práctica: diseño responsive con Flexbox y Grid, y colores en variables
+  para cambiarlos en un solo lugar.
+*/
+
 // Buscador a la izquierda y filtros a la derecha; si no caben, se apilan.
 .toolbar {
   display: flex;
@@ -10,14 +20,14 @@ input,
 button {
   padding: 0.6rem 1.25rem; // espacio interior
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius); // esquinas redondeadas
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit; // los campos y botones no heredan la fuente
 }
 
 input {
-  flex: 1 1 16rem; // crece si hay espacio
+  flex: 1 1 16rem; // puede crecer y encogerse
   max-width: 24rem;
 }
 
@@ -47,5 +57,5 @@ button[aria-pressed='true'] {
 .grid {
   display: grid;
   grid-template-columns: var(--grid-columns);
-  gap: 1.5rem;
+  gap: 1.5rem; //separacion entre targetas
 }

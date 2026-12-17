@@ -1,10 +1,17 @@
+/*
+  Archivo: inscription-filters.spec.ts
+  Qué hace: comprueba la búsqueda y el filtro por avance.
+  Lo usa: el comando "npm test".
+  Buena práctica: una función auxiliar crea los datos de prueba y evita repetir código.
+*/
+
 import { Inscription } from '../../core/models/inscriptions.models';
 import { filterInscriptions } from './inscription-filters';
 
-//Crea una inscripción de prueba con el nombre y avance indicados.
+// Crea una inscripción de prueba con el nombre y el avance indicados.
 function createInscription(name: string, advance: number): Inscription {
   return {
-    courseId: advance,
+    courseId: advance, // basta para que cada curso de prueba tenga un id distinto
     inscripcionDate: '2022-01-01T00:00:00',
     certificationDate: '2022-01-01T00:00:00',
     advance,
@@ -20,7 +27,9 @@ describe('filterInscriptions', () => {
   const inscriptions = [createInscription('Panadero', 100), createInscription('Florista', 6)];
 
   it('busca por nombre o sector sin distinguir acentos ni mayúsculas', () => {
+    // Por sector: los dos son de "Tecnología".
     expect(filterInscriptions(inscriptions, 'TECNOLOGIA', 'all')).toHaveLength(2);
+    // Por nombre: solo "Panadero".
     expect(filterInscriptions(inscriptions, 'pana', 'all')).toHaveLength(1);
   });
 

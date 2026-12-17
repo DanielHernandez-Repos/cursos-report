@@ -1,8 +1,16 @@
+/*
+  Archivo: error-state.component.ts
+  Qué hace: muestra un mensaje de error y un botón para reintentar.
+  Lo usa: inscriptions-page.component.html
+  Buena práctica: componente reutilizable que no sabe cómo pedir datos: recibe
+  el mensaje con "input" y avisa al padre con "output".
+*/
+
 import { Component, input, output } from '@angular/core';
 
 /*
-    Muestra un mensaje de error y un botón para reintentar.
-    No sabe cómo pedir datos: solo avisa a su componente padre.
+Muestra un mensaje de error y un botón para reintentar.
+No sabe cómo pedir datos: solo avisa a su componente padre.
 */
 @Component({
   selector: 'app-error-state',

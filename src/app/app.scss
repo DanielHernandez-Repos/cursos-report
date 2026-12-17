@@ -1,3 +1,11 @@
+/*
+  Archivo: app.scss
+  Qué hace: da formato a la estructura principal (ancho, centrado y título).
+  Lo usa: app.ts, en "styleUrl".
+  Buena práctica: diseño fluido con clamp() y colores tomados de las variables
+  globales de styles.scss.
+*/
+
 //Centra el contenido y limita su ancho en pantallas grandes.
 main {
   max-width: 80rem;

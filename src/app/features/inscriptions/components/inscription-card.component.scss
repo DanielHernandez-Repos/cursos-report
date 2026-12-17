@@ -1,3 +1,12 @@
+/*
+  Archivo: inscription-card.component.scss
+  Qué hace: da forma a la tarjeta: imagen arriba y datos abajo.
+  Lo usa: inscription-card.component.ts (solo afecta a ese componente).
+  Usa: las variables de color y redondeo de src/styles.scss.
+  Buena práctica: tarjetas de la misma altura y espacio reservado para la
+  imagen, para evitar saltos mientras carga.
+*/
+
 // :host es la etiqueta <app-inscription-card> misma.
 :host {
   display: block;
@@ -5,12 +14,9 @@
 
 article {
   display: flex;
-  flex-direction: column;
-  // imagen arriba y contenido abajo
-  height: 100%;
-  // iguala la altura de las tarjetas de una fila
-  overflow: hidden;
-  // recorta la imagen en las esquinas redondeadas
+  flex-direction: column; // imagen arriba y contenido abajo
+  height: 100%; // iguala la altura de las tarjetas de una fila
+  overflow: hidden; // recorta la imagen en las esquinas redondeadas
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -19,11 +25,9 @@ article {
 .cover {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  // reserva el espacio y evita saltos al cargar
-  object-fit: contain;
-  // muestra la imagen completa: hay íconos cuadrados
-  background: var(--color-placeholder);
+  aspect-ratio: 16 / 9; // reserva el espacio y evita saltos al cargar
+  object-fit: contain; // muestra la imagen completa: hay íconos cuadrados
+  background: var(--color-placeholder); // permite ver los íconos blancos
 }
 
 .placeholder {
@@ -35,17 +39,14 @@ article {
 
 .body {
   display: flex;
-  flex: 1;
-  // ocupa la altura restante de la tarjeta
+  flex: 1; // ocupa la altura restante de la tarjeta
   flex-direction: column;
-  padding: 1.25rem;
-  // espacio interior
+  padding: 1.25rem; // espacio interior
 }
 
 .sector {
   display: flex;
-  align-items: center;
-  // alinea el punto con el texto
+  align-items: center; // alinea el punto con el texto
   gap: 0.5rem;
   margin: 0;
   color: var(--color-muted);
@@ -53,12 +54,10 @@ article {
 }
 
 .dot {
-  flex-shrink: 0;
-  // no se deforma con nombres de sector largos
+  flex-shrink: 0; // no se deforma con nombres de sector largos
   width: 0.75rem;
   height: 0.75rem;
-  border-radius: 50%;
-  // lo vuelve un círculo
+  border-radius: 50%; // lo vuelve un círculo
 }
 
 h3 {
@@ -76,13 +75,11 @@ label {
 progress {
   display: block;
   width: 100%;
-  accent-color: var(--color-accent);
-  // color de la barra
+  accent-color: var(--color-accent); // color de la barra
 }
 
 dl {
-  min-height: 2.75rem;
-  // espacio para dos fechas, haya una o dos
+  min-height: 2.75rem; // espacio para dos fechas, haya una o dos
   margin: 0.75rem 0 0;
   color: var(--color-muted);
   font-size: 0.875rem;
@@ -90,13 +87,10 @@ dl {
 
 dl div {
   display: flex;
-  justify-content: space-between;
-  // término a la izquierda, fecha a la derecha
+  justify-content: space-between; // término a la izquierda, fecha a la derecha
   gap: 1rem;
 }
 
 dd {
-  margin: 0;
+  margin: 0; // quita la sangría que pone el navegador
 }
-
-// quita la sangría del navegador

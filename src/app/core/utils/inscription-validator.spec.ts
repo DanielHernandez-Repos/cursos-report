@@ -1,3 +1,10 @@
+/**
+  Archivo: inscription-validator.spec.ts
+  Qué hace: comprueba las reglas de validación de una inscripción.
+  Lo usa: el comando "npm test".
+  Buena práctica: cada caso cambia un solo dato, así se sabe qué regla falló.
+*/
+
 import { Inscription } from '../models/inscriptions.models';
 import { isValidInscription } from './inscription-validator';
 
@@ -31,6 +38,7 @@ describe('isValidInscription', () => {
   });
 
   it('rechaza un sector sin nombre', () => {
+    // El sector está dentro del curso, por eso se copian los dos niveles.
     const sector = { ...valid.course.sector, name: '' };
     const course = { ...valid.course, sector };
 

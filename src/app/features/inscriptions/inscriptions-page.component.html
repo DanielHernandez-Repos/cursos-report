@@ -1,3 +1,11 @@
+<!--
+  Archivo: inscriptions-page.component.html
+  Qué hace: muestra un bloque distinto según el estado de la página.
+  Lo usa: inscriptions-page.component.ts, que le entrega "state$" y "reload()".
+  Buena práctica: cada estado tiene su propio componente y el HTML se lee como
+  una lista de casos.
+-->
+
 <!-- "| async" entrega el último estado y "as state" le pone nombre. -->
 @if (state$ | async; as state) {
   <!-- @switch muestra un solo bloque según el estado. -->
@@ -6,6 +14,7 @@
       <app-loading-state />
     }
     @case ('error') {
+      <!-- [message] envía el texto al hijo; (retry) escucha su aviso. -->
       <app-error-state [message]="state.message" (retry)="reload()" />
     }
     @case ('success') {
@@ -14,6 +23,7 @@
         <app-person-header [person]="person" [email]="state.data.email" />
       }
 
+      <!-- Con cursos se muestra el catálogo; sin ellos, el aviso de lista vacía. -->
       @if (state.data.inscriptions.length > 0) {
         <app-inscription-catalog [inscriptions]="state.data.inscriptions" />
       } @else {
