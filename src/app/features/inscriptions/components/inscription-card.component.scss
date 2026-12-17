@@ -1,10 +1,9 @@
 /*
   Archivo: inscription-card.component.scss
-  Qué hace: da forma a la tarjeta: imagen arriba y datos abajo.
-  Lo usa: inscription-card.component.ts (solo afecta a ese componente).
-  Usa: las variables de color y redondeo de src/styles.scss.
-  Buena práctica: tarjetas de la misma altura y espacio reservado para la
-  imagen, para evitar saltos mientras carga.
+  Qué hace: da formato a la tarjeta de un curso.
+  Lo usa: inscription-card.component.ts, en "styleUrl".
+  Buena práctica: estilos encapsulados; el color del sector llega en la
+  variable --sector-color, definida en el HTML.
 */
 
 // :host es la etiqueta <app-inscription-card> misma.
@@ -19,7 +18,22 @@ article {
   overflow: hidden; // recorta la imagen en las esquinas redondeadas
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-top: 4px solid var(--sector-color); // franja con el color del sector
   border-radius: var(--radius);
+}
+
+// La tarjeta se eleva al pasar el mouse, solo si la persona acepta animaciones.
+@media (prefers-reduced-motion: no-preference) {
+  article {
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+
+  article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+  }
 }
 
 .cover {
@@ -27,13 +41,12 @@ article {
   width: 100%;
   aspect-ratio: 16 / 9; // reserva el espacio y evita saltos al cargar
   object-fit: contain; // muestra la imagen completa: hay íconos cuadrados
-  background: var(--color-placeholder); // permite ver los íconos blancos
+  background: var(--color-placeholder);
 }
 
 .placeholder {
   display: grid;
-  place-items: center;
-  // centra el texto en ambos ejes
+  place-items: center; // centra el texto en ambos ejes
   color: var(--color-muted);
 }
 
@@ -58,6 +71,18 @@ article {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%; // lo vuelve un círculo
+  background: var(--sector-color);
+}
+
+// Insignia de curso terminado, alineada a la derecha.
+.badge {
+  margin-left: auto;
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem; // forma de píldora
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: 0.75rem;
+  white-space: nowrap; // nunca se parte en dos renglones
 }
 
 h3 {
@@ -72,10 +97,28 @@ label {
   font-size: 0.875rem;
 }
 
+// Barra propia: con accent-color, Chrome oscurece el fondo si el color es claro.
 progress {
   display: block;
   width: 100%;
-  accent-color: var(--color-accent); // color de la barra
+  height: 0.5rem;
+  appearance: none; // quita el estilo del navegador
+  border: 0;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background: var(--color-border); // fondo en Firefox
+}
+
+progress::-webkit-progress-bar {
+  background: var(--color-border); // fondo en Chrome, Edge y Safari
+}
+
+progress::-webkit-progress-value {
+  background: var(--sector-color); // avance en Chrome, Edge y Safari
+}
+
+progress::-moz-progress-bar {
+  background: var(--sector-color); // avance en Firefox
 }
 
 dl {
@@ -92,5 +135,5 @@ dl div {
 }
 
 dd {
-  margin: 0; // quita la sangría que pone el navegador
+  margin: 0; // quita la sangría del navegador
 }

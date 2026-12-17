@@ -18,6 +18,7 @@ import { ErrorStateComponent } from '../../shared/components/error-state.compone
 import { LoadingStateComponent } from '../../shared/components/loading-state.component';
 import { InscriptionCatalogComponent } from './components/inscription-catalog.component';
 import { PersonHeaderComponent } from './components/person-header.component';
+import { InscriptionSummaryComponent } from './components/inscription-summary.component';
 
 /*
 Situaciones posibles de la página. Al ser una sola variable, no pueden
@@ -37,6 +38,7 @@ type PageState =
     ErrorStateComponent,
     EmptyStateComponent,
     PersonHeaderComponent,
+    InscriptionSummaryComponent,
     InscriptionCatalogComponent,
   ],
   templateUrl: './inscriptions-page.component.html',

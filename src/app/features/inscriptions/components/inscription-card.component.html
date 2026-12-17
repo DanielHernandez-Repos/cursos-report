@@ -1,40 +1,33 @@
 <!--
   Archivo: inscription-card.component.html
-  Qué hace: dibuja la tarjeta de un curso: imagen, sector, nombre, avance y
-  fechas.
-  Lo usa: inscription-card.component.ts, que le entrega los datos ya preparados.
-  Buena práctica: HTML semántico (article, h3, progress, dl), que mejora la
-  accesibilidad.
+  Qué hace: dibuja la tarjeta de un curso.
+  Lo usa: inscription-card.component.ts, en "templateUrl".
+  Buena práctica: HTML semántico y accesible (<article>, <progress>, <dl>).
 -->
 
-<!-- <article> representa un contenido independiente. -->
-<article>
+<!-- <article> representa un contenido independiente.
+     [style.--sector-color] crea una variable CSS con el color del sector. -->
+<article [style.--sector-color]="inscription().course.sector.colorTheme">
   <!-- @if / @else: muestra la imagen o un recuadro de reemplazo. -->
   @if (imageUrl(); as url) {
-    <!-- alt vacío: la imagen es decorativa, el nombre ya aparece abajo.
+  <!-- alt vacío: la imagen es decorativa, el nombre ya aparece abajo.
          "lazy" la descarga solo cuando está por verse. [loading] va antes
          que [src] para que el navegador lo sepa antes de pedir la imagen. -->
-    <img
-      class="cover"
-      [loading]="eager() ? 'eager' : 'lazy'"
-      [src]="url"
-      alt=""
-      (error)="imageFailed.set(true)"
-    />
+  <img class="cover" [loading]="eager() ? 'eager' : 'lazy'" [src]="url" alt="" (error)="imageFailed.set(true)" />
   } @else {
-    <div class="cover placeholder">Sin imagen</div>
+  <div class="cover placeholder">Sin imagen</div>
   }
 
   <div class="body">
     <p class="sector">
-      <!-- El color del sector llega del endpoint. Se usa en un punto y no en el
-           texto porque algunos tonos claros no se leerían sobre blanco. -->
-      <span
-        class="dot"
-        aria-hidden="true"
-        [style.background-color]="inscription().course.sector.colorTheme"
-      ></span>
+      <!-- El color del sector no se usa en el texto porque algunos tonos claros
+      no se leerían sobre blanco. -->
+      <span class="dot" aria-hidden="true"></span>
       {{ inscription().course.sector.name }}
+      <!-- Insignia solo para cursos al 100 %. -->
+      @if (completed()) {
+      <span class="badge">✓ Completado</span>
+      }
     </p>
 
     <h3>{{ inscription().course.name }}</h3>
@@ -52,12 +45,11 @@
         <!-- "| date" convierte el texto ISO en una fecha legible. -->
         <dd>{{ inscription().inscripcionDate | date: 'd MMM y' }}</dd>
       </div>
-      <!-- Solo existe cuando el curso está al 100 %. -->
       @if (certificationDate(); as date) {
-        <div>
-          <dt>Certificación</dt>
-          <dd>{{ date | date: 'd MMM y' }}</dd>
-        </div>
+      <div>
+        <dt>Certificación</dt>
+        <dd>{{ date | date: 'd MMM y' }}</dd>
+      </div>
       }
     </dl>
   </div>

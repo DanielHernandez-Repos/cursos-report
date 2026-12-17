@@ -25,6 +25,8 @@
 
       <!-- Con cursos se muestra el catálogo; sin ellos, el aviso de lista vacía. -->
       @if (state.data.inscriptions.length > 0) {
+        <!-- Totales por avance, calculados con la lista completa. -->
+        <app-inscription-summary [inscriptions]="state.data.inscriptions" />
         <app-inscription-catalog [inscriptions]="state.data.inscriptions" />
       } @else {
         <app-empty-state />

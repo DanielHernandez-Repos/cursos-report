@@ -37,11 +37,14 @@ export class InscriptionCardComponent {
     Math.min(100, Math.max(0, this.inscription().advance)),
   );
 
+  // true cuando el curso llegó al 100 %.
+  protected readonly completed = computed(() => this.advance() === 100);
+
   /*
   El endpoint envía certificationDate incluso con 0 % de avance. Para no
   sugerir que el curso está certificado, solo se muestra al completarlo.
   */
   protected readonly certificationDate = computed(() =>
-    this.advance() === 100 ? this.inscription().certificationDate : null,
+    this.completed() ? this.inscription().certificationDate : null,
   );
 }
