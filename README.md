@@ -2,6 +2,14 @@
 
 Aplicación en Angular 22 que consume un endpoint de prueba y muestra los cursos en los que está inscrita una persona, con su sector, avance y fechas.
 
+## Funcionalidades
+
+- Datos de la persona y lista de sus cursos.
+- Resumen con el total de cursos completados, en progreso y sin iniciar.
+- Búsqueda por curso o sector y filtro por avance.
+- Tarjetas con el color del sector e insignia en los cursos completados.
+- Estados de carga, error (con reintento) y lista vacía.
+
 ## Requisitos
 
 - Node.js `^22.22.0`, `^24.13.1` o `^26.0.0`
@@ -41,7 +49,8 @@ src/app/
 - **Estados:** un solo tipo (`loading`, `error`, `success`) impide combinaciones contradictorias. La lista vacía es un caso de `success`.
 - **Flujo de datos:** se usa el pipe `async`, que cancela la suscripción al destruirse el componente. `switchMap` permite reintentar cancelando la petición anterior.
 - **Errores:** el servicio los traduce a mensajes entendibles y la pantalla ofrece reintentar.
-- **Diseño:** CSS propio con Grid y Flexbox, variables para colores, un color de acento y la tipografía del sistema.
+- **Diseño:** CSS propio con Grid y Flexbox, variables para colores, un color de acento y la tipografía del sistema. Cada tarjeta usa además el color de sector que envía el endpoint.
+- **Resumen:** los totales se calculan con `computed` y reutilizan la función de los filtros, así ambos coinciden siempre.
 - **Búsqueda y filtros:** la lógica está en una función separada de la pantalla (`inscription-filters.ts`), así se prueba sola. El catálogo guarda el texto y el filtro en `signals` y calcula la lista visible con `computed`. La búsqueda ignora acentos y mayúsculas.
 - **Pruebas:** cubren las reglas de validación, el servicio, los filtros, los componentes y los estados de la página.
 
@@ -72,9 +81,9 @@ El servidor no permite peticiones desde otro origen (CORS), por lo que `proxy.co
 
 ## Áreas de mejora
 
-- Paginación o carga progresiva de las tarjetas.
-- Filtro por sector.
-- Validar la estructura completa de la respuesta en tiempo de ejecución.
-- Revisión de accesibilidad con herramientas y lectores de pantalla.
-- Pruebas de extremo a extremo.
-- Resolver CORS para producción y configurar la URL por entorno.
+- Mostrar los cursos poco a poco, en lugar de todos al mismo tiempo.
+- Agregar un filtro para ver los cursos de un solo sector.
+- Revisar con más detalle que la información que llega del servidor venga completa y correcta.
+- Comprobar que la página sea fácil de usar para personas con discapacidad, por ejemplo con un programa que lee la pantalla en voz alta.
+- Agregar pruebas que recorran la aplicación como lo haría una persona: entrar, buscar y filtrar.
+- Dejar lista la conexión con el servidor para publicar la aplicación en internet, ya que hoy solo funciona en la computadora de desarrollo.
